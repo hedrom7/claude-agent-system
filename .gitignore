@@ -1,0 +1,19 @@
+# Kişisel ayarlar — ASLA repoya girmesin
+settings.json
+settings.local.json
+*.local.json
+
+# Geçici ve cache dosyaları
+.DS_Store
+*.backup.*
+cache/
+todos/
+file-history/
+projects/
+
+# Kişisel memory dosyaları
+memory/
+MEMORY.md
+
+# Ruflo
+.mcp.json

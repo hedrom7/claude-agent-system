@@ -1,12 +1,17 @@
 # Claude Agent System
 
-Claude Code için **184 uzman agent** + **katmanlı orkestrasyon sistemi**.
+Claude Code için **184 uzman agent** + **6 fazlı otonom orkestrasyon sistemi**.
 
-## Ne içerir?
+Tek komutla kur, tek komutla çalıştır.
 
-- **184 agent** → Engineering, Design, Marketing, Finance, Legal, Gaming ve daha fazlası
-- **Katmanlı orkestrasyon** → Görevin büyüklüğüne göre otomatik agent yönetimi  
-- **`/orchestrate` komutu** → Tek komutla tam development pipeline'ı
+## İçerik
+
+| Klasör | Ne var |
+|--------|--------|
+| `agents/` | 184 uzman agent (engineering, design, marketing, finance, legal, gaming…) |
+| `commands/` | `/orchestrate` ve `/security-engineer` slash command'ları |
+| `scripts/` | Orchestrator'ın tmux tabanlı agent yönetim script'leri |
+| `CLAUDE.md` | Katmanlı orkestrasyon kuralları + Türkçe dil ayarı |
 
 ## Kurulum
 
@@ -15,6 +20,8 @@ git clone https://github.com/KULLANICI_ADI/claude-agent-system.git
 cd claude-agent-system
 bash install.sh
 ```
+
+Gereksinimler: **Claude Code** + **tmux** (`brew install tmux`)
 
 Claude Code'u yeniden başlatın, hazır.
 
@@ -33,21 +40,35 @@ Yeni özellik, çoklu dosya → Claude otomatik 2-3 ilgili agent'ı paralel çal
 | Veritabanı | `engineering-database-optimizer` |
 | Güvenlik | `engineering-security-engineer` |
 | Test/QA | `testing-reality-checker`, `testing-api-tester` |
+| Performans | `testing-performance-benchmarker`, `engineering-sre` |
 
-### Katman 3 — Büyük pipeline
+### Katman 3 — `/orchestrate`
+
 ```
 /orchestrate
 ```
-Tam otonom pipeline: **PM → Mimar → Dev↔QA döngüsü → Entegrasyon**
 
-Her task QA'den geçmeden bir sonrakine geçilmez. Başarısız task'lar otomatik retry eder (max 3).
+Claude sana **6 derin soru** sorar, sonra tam otonom pipeline başlatır:
 
-## Gereksinimler
+1. **BRIEF** — Kullanıcı ihtiyacını derinlemesine anla
+2. **PLAN ONAYI** — Hangi agent'lar, hangi sırayla
+3. **MİMARİ** — Kod yazmadan önce tasarım + 2 eleştirmen turu
+4. **SPAWN** — İmplementasyon agent'larını paralel başlat
+5. **İZLEME** — tmux üzerinden canlı izle, onay prompt'larını otomatik geç
+6. **KALİTE KAPISI** — Her implementasyon için 3 perspektiften eleştiri + iterasyon
 
-- [Claude Code](https://claude.ai/code) kurulu olmalı
-- Geçerli Anthropic API key'i
+Her task QA'den geçmeden bir sonrakine geçilmez. VSCode'da `tmux attach -t <session>` ile agent'ları canlı izleyebilirsin.
+
+### `/security-engineer`
+
+Uygulama güvenlik analizi: OWASP Top 10, threat modeling, STRIDE, CVE taraması.
 
 ## Dil
 
 Sistem varsayılan olarak **Türkçe** yanıt verecek şekilde ayarlıdır.  
-İngilizce istiyorsanız `CLAUDE.md` içindeki dil kuralını silin.
+İngilizce istiyorsanız `CLAUDE.md` içindeki "Dil / Language" bölümünü silin.
+
+## Gereksinimler
+
+- [Claude Code](https://claude.ai/code) + geçerli Anthropic API key
+- [tmux](https://github.com/tmux/tmux) (`brew install tmux` veya `apt install tmux`)
